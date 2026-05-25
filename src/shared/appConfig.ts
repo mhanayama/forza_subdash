@@ -1,0 +1,62 @@
+export interface WindowBounds {
+  x?: number;
+  y?: number;
+  width: number;
+  height: number;
+}
+
+export interface AppConfig {
+  udpPort: number;
+  parserName: "forza-horizon-5";
+  rawPacketLogging: boolean;
+  debugTelemetryLogging: boolean;
+  debugTelemetrySampleEvery: number;
+  tireTempSmoothingFactor: number;
+  telemetryRelay: {
+    enabled: boolean;
+    host: string;
+    port: number;
+    historySeconds: number;
+  };
+  historyWindow: {
+    enabled: boolean;
+    bounds: WindowBounds;
+  };
+  window: {
+    frameless: boolean;
+    fullscreen: boolean;
+    alwaysOnTop: boolean;
+    bounds: WindowBounds;
+  };
+}
+
+export const defaultAppConfig: AppConfig = {
+  udpPort: 5300,
+  parserName: "forza-horizon-5",
+  rawPacketLogging: false,
+  debugTelemetryLogging: false,
+  debugTelemetrySampleEvery: 15,
+  tireTempSmoothingFactor: 0.25,
+  telemetryRelay: {
+    enabled: true,
+    host: "0.0.0.0",
+    port: 5311,
+    historySeconds: 30
+  },
+  historyWindow: {
+    enabled: false,
+    bounds: {
+      width: 1400,
+      height: 820
+    }
+  },
+  window: {
+    frameless: true,
+    fullscreen: false,
+    alwaysOnTop: false,
+    bounds: {
+      width: 2194,
+      height: 629
+    }
+  }
+};

@@ -1,0 +1,856 @@
+:root {
+  color: #f4f7fb;
+  background: #05070a;
+  font-family:
+    Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 34%),
+    #05070a;
+}
+
+.dashboard {
+  position: relative;
+  display: grid;
+  grid-template-rows: 28px 96px minmax(0, 1fr);
+  min-width: 760px;
+  min-height: 430px;
+  width: 100vw;
+  height: 100vh;
+  padding: 10px 28px 8px;
+}
+
+.screenAlert {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.96);
+  font-size: clamp(96px, 24vh, 240px);
+  font-weight: 900;
+  letter-spacing: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(239, 68, 68, 0);
+  text-shadow: 0 0 24px rgba(239, 68, 68, 0.88);
+}
+
+.shiftAlertActive .screenAlert {
+  font-size: 0;
+  text-shadow: none;
+  animation: shiftFlash 150ms steps(2, end) infinite;
+}
+
+.reverseAlertActive .screenAlert {
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 0;
+  text-shadow: none;
+  animation: reverseFlash 220ms steps(2, end) infinite;
+}
+
+@keyframes shiftFlash {
+  0% {
+    opacity: 0.35;
+    background: rgba(239, 68, 68, 0.28);
+  }
+
+  100% {
+    opacity: 1;
+    background: rgba(239, 68, 68, 0.58);
+  }
+}
+
+@keyframes reverseFlash {
+  0% {
+    opacity: 0.28;
+    background: rgba(250, 204, 21, 0.22);
+  }
+
+  100% {
+    opacity: 1;
+    background: rgba(250, 204, 21, 0.48);
+  }
+}
+
+.windowDragBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+  color: #687789;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0;
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+.dragStatus {
+  color: #94a3b8;
+}
+
+.dragStatus.live {
+  color: #22c55e;
+}
+
+.dragStatus.stale {
+  color: #facc15;
+}
+
+.rpmHeader {
+  display: grid;
+  gap: 12px;
+  align-self: start;
+}
+
+.rpmLabels {
+  display: flex;
+  justify-content: space-between;
+  color: #aab4c2;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.rpmTrack {
+  position: relative;
+  height: 42px;
+  overflow: hidden;
+  border: 1px solid #263241;
+  border-radius: 6px;
+  background: #101821;
+}
+
+.rpmFill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(
+    90deg,
+    #22c55e 0%,
+    #22c55e var(--idle-percent),
+    #facc15 70%,
+    #ef4444 100%
+  );
+  transition: transform 32ms linear;
+  will-change: transform;
+}
+
+.centerStage {
+  display: grid;
+  grid-template-columns: 220px minmax(360px, 1fr) 210px 360px;
+  gap: 28px;
+  align-items: center;
+  min-height: 0;
+  padding: 34px 260px 0 0;
+}
+
+.speedGauge {
+  text-align: center;
+}
+
+.speedColumn {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.speedValue {
+  color: #f8fafc;
+  font-size: clamp(130px, 22vh, 260px);
+  font-weight: 900;
+  line-height: 0.86;
+  font-variant-numeric: tabular-nums;
+}
+
+.speedUnit {
+  margin-top: 18px;
+  color: #9fb0c3;
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.powerTorque {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.powerTorque div {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid #263241;
+  border-radius: 6px;
+  background: #0e151d;
+}
+
+.powerTorque span,
+.powerTorque small {
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.powerTorque strong {
+  color: #f8fafc;
+  font-size: 24px;
+  font-weight: 900;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.gearDisplay {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 210px;
+  border-left: 1px solid #263241;
+}
+
+.gearLabel {
+  color: #94a3b8;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.gearValue {
+  color: #facc15;
+  font-size: clamp(96px, 18vh, 190px);
+  font-weight: 900;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.tireStatus {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+}
+
+.leftTelemetry {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 220px;
+  gap: 12px;
+  height: min(430px, 74vh);
+  min-height: 310px;
+  align-self: stretch;
+  align-items: stretch;
+}
+
+.tireStatusTitle,
+.inputMeterLabel {
+  color: #94a3b8;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.tireGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  min-height: 0;
+  height: 100%;
+}
+
+.tireCell {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+  min-height: 0;
+  align-content: stretch;
+  justify-items: center;
+  border: 1px solid #263241;
+  border-radius: 6px;
+  background: #0e151d;
+  box-shadow: inset 0 -48px 70px rgba(255, 255, 255, 0.04);
+  font-variant-numeric: tabular-nums;
+  padding: 12px 6px;
+  transition:
+    background 120ms linear,
+    border-color 120ms linear;
+}
+
+.tireCell.cold {
+  border-color: rgba(59, 130, 246, 0.58);
+  background: linear-gradient(180deg, #0b1733, #3b82f6);
+}
+
+.tireCell.warming {
+  border-color: rgba(34, 211, 238, 0.58);
+  background: linear-gradient(180deg, #082a31, #22d3ee);
+}
+
+.tireCell.optimal {
+  border-color: rgba(34, 197, 94, 0.5);
+  background: linear-gradient(180deg, #0f261b, #22c55e);
+}
+
+.tireCell.hot {
+  border-color: rgba(250, 204, 21, 0.6);
+  background: linear-gradient(180deg, #2b250b, #facc15);
+}
+
+.tireCell.overheated {
+  border-color: rgba(239, 68, 68, 0.7);
+  background: linear-gradient(180deg, #321010, #ef4444);
+}
+
+.tireCell.unknown {
+  color: #536174;
+  background: #0e151d;
+}
+
+.tireCell span {
+  color: rgba(244, 247, 251, 0.84);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.tireCell strong {
+  align-self: center;
+  color: #f8fafc;
+  font-size: 32px;
+  line-height: 1;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+}
+
+.inputMeters {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 52px;
+  gap: 8px;
+  height: min(430px, 74vh);
+  min-height: 310px;
+  align-self: stretch;
+}
+
+.inputBars {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  min-height: 0;
+}
+
+.inputMeter {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+}
+
+.inputMeterLabel {
+  display: flex;
+  justify-content: space-between;
+}
+
+.inputMeterLabel strong {
+  color: #dbe5f0;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.inputTrack,
+.steerTrack {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #273444;
+  border-radius: 6px;
+  background: #0e151d;
+}
+
+.inputFill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  transition: width 80ms linear;
+}
+
+.inputFill.throttle {
+  background: #22c55e;
+}
+
+.inputFill.brake {
+  background: #ef4444;
+}
+
+.steerCenter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: #5d6b7d;
+}
+
+.steerFill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #f8fafc;
+  transition:
+    left 80ms linear,
+    right 80ms linear,
+    width 80ms linear;
+}
+
+.handbrakeIndicator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 0;
+  align-self: end;
+  height: 52px;
+  padding: 0 14px;
+  border: 1px solid #273444;
+  border-radius: 6px;
+  background: #0e151d;
+  color: #94a3b8;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.handbrakeIndicator strong {
+  color: #536174;
+  font-size: 22px;
+}
+
+.handbrakeIndicator.active {
+  border-color: rgba(239, 68, 68, 0.72);
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.handbrakeIndicator.active strong {
+  color: #ffffff;
+}
+
+.gForceMeter {
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  min-width: 0;
+  align-self: end;
+  width: 100%;
+}
+
+.gForcePlot {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  aspect-ratio: 1;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #273444;
+  border-radius: 6px;
+  background: #0e151d;
+}
+
+.gForceAxis {
+  position: absolute;
+  background: #334155;
+}
+
+.gForceAxis.horizontal {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+}
+
+.gForceAxis.vertical {
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+}
+
+.gForceDot {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f8fafc;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.72);
+  transform: translate(-50%, -50%);
+  transition:
+    left 80ms linear,
+    top 80ms linear;
+}
+
+.pedalPanel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(180px, 0.75fr);
+  gap: 18px;
+  align-self: end;
+}
+
+.pedal {
+  min-width: 0;
+}
+
+.pedalLabel,
+.steeringLabel {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #b6c2d2;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.pedalTrack,
+.steeringTrack {
+  position: relative;
+  height: 56px;
+  overflow: hidden;
+  border: 1px solid #273444;
+  border-radius: 6px;
+  background: #0e151d;
+}
+
+.pedalFill {
+  height: 100%;
+  transition: width 80ms linear;
+}
+
+.pedalFill.throttle {
+  background: #22c55e;
+}
+
+.pedalFill.brake {
+  background: #ef4444;
+}
+
+.pedalFill.clutch {
+  background: #38bdf8;
+}
+
+.steeringCenter {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: #5d6b7d;
+}
+
+.steeringNeedle {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 100%;
+  transform: translateX(-50%);
+  background: #f8fafc;
+  transition: left 80ms linear;
+}
+
+.tireTemp {
+  position: absolute;
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-items: baseline;
+  gap: 8px;
+  width: 160px;
+  color: #e5edf7;
+  font-variant-numeric: tabular-nums;
+}
+
+.tireTemp span {
+  color: #94a3b8;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.tireTemp strong {
+  font-size: 42px;
+  line-height: 1;
+}
+
+.tireTemp small {
+  color: #94a3b8;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.frontLeft {
+  top: 132px;
+  left: 28px;
+}
+
+.frontRight {
+  top: 132px;
+  right: 28px;
+}
+
+.rearLeft {
+  bottom: 184px;
+  left: 28px;
+}
+
+.rearRight {
+  right: 28px;
+  bottom: 184px;
+}
+
+.debugPanel {
+  position: absolute;
+  right: 12px;
+  top: 198px;
+  width: 238px;
+  padding: 12px;
+  border: 1px solid #263241;
+  border-radius: 6px;
+  background: rgba(7, 10, 15, 0.88);
+}
+
+.status {
+  margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.status.live {
+  color: #22c55e;
+}
+
+.status.stale {
+  color: #facc15;
+}
+
+.status.waiting {
+  color: #94a3b8;
+}
+
+.debugPanel dl {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 6px 8px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.debugPanel dt {
+  color: #7d8ca2;
+}
+
+.debugPanel dd {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: #dbe5f0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .dashboard {
+    min-width: 0;
+    grid-template-rows: 28px 86px 1fr;
+    padding: 16px 16px 8px;
+  }
+
+  .centerStage {
+    grid-template-columns: 120px 1fr 126px;
+    gap: 16px;
+    padding: 30px 0 10px;
+  }
+
+  .speedValue {
+    font-size: clamp(92px, 18vh, 150px);
+  }
+
+  .gearDisplay {
+    min-height: 150px;
+  }
+
+  .pedalPanel {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .inputMeters {
+    display: none;
+  }
+
+  .pedalTrack,
+  .steeringTrack {
+    height: 34px;
+  }
+
+  .tireTemp {
+    display: none;
+  }
+
+  .debugPanel {
+    top: 108px;
+    right: 8px;
+    width: 220px;
+  }
+}
+
+@media (max-height: 380px), (min-aspect-ratio: 3/1) {
+  .dashboard {
+    min-width: 0;
+    min-height: 0;
+    grid-template-rows: 26px 62px minmax(0, 1fr);
+    padding: 8px 22px 6px;
+  }
+
+  .windowDragBar {
+    height: 22px;
+    font-size: 12px;
+  }
+
+  .rpmHeader {
+    gap: 8px;
+  }
+
+  .rpmLabels {
+    font-size: 15px;
+  }
+
+  .rpmTrack {
+    height: 34px;
+  }
+
+  .centerStage {
+    grid-template-columns: 230px minmax(520px, 1fr) 178px 360px;
+    gap: 22px;
+    padding: 18px 220px 0 0;
+  }
+
+  .speedValue {
+    font-size: clamp(148px, 38vh, 238px);
+  }
+
+  .speedUnit {
+    margin-top: 8px;
+    font-size: 26px;
+  }
+
+  .gearDisplay {
+    min-height: 150px;
+    border-left-color: #1c2633;
+  }
+
+  .gearLabel {
+    font-size: 16px;
+  }
+
+  .gearValue {
+    font-size: clamp(104px, 28vh, 170px);
+  }
+
+  .tireStatus {
+    gap: 8px;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .tireStatusTitle,
+  .inputMeterLabel {
+    font-size: 14px;
+  }
+
+  .tireGrid {
+    gap: 8px;
+  }
+
+  .tireCell {
+    padding: 10px 4px;
+  }
+
+  .tireCell span {
+    font-size: 13px;
+  }
+
+  .tireCell strong {
+    font-size: 32px;
+  }
+
+  .inputMeters {
+    display: grid;
+    height: min(430px, 76vh);
+    min-height: 310px;
+  }
+
+  .leftTelemetry {
+    grid-template-rows: minmax(0, 1fr) 230px;
+    gap: 12px;
+    height: min(430px, 76vh);
+    min-height: 310px;
+  }
+
+  .inputBars {
+    gap: 12px;
+  }
+
+  .handbrakeIndicator {
+    font-size: 15px;
+  }
+
+  .handbrakeIndicator strong {
+    font-size: 18px;
+  }
+
+  .inputMeterLabel strong {
+    font-size: 18px;
+  }
+
+  .powerTorque {
+    max-width: 470px;
+  }
+
+  .powerTorque strong {
+    font-size: 20px;
+  }
+
+  .debugPanel {
+    top: 100px;
+    right: 8px;
+    width: 206px;
+    padding: 9px;
+  }
+
+  .debugPanel dl {
+    grid-template-columns: 78px minmax(0, 1fr);
+    font-size: 11px;
+  }
+
+  .status {
+    margin-bottom: 0;
+    font-size: 16px;
+  }
+
+}
