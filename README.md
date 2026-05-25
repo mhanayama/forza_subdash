@@ -58,7 +58,7 @@ Forza の `Settings` から `HUD and Gameplay` または `Gameplay & HUD` の UD
     "enabled": true,
     "host": "0.0.0.0",
     "port": 5311,
-    "historySeconds": 30
+    "historySeconds": 60
   },
   "window": {
     "frameless": true,
@@ -124,7 +124,7 @@ RPM や offset の検証には `debugTelemetryLogging` を使います。
     "enabled": true,
     "host": "0.0.0.0",
     "port": 5311,
-    "historySeconds": 30
+    "historySeconds": 60
   }
 }
 ```

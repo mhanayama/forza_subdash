@@ -41,7 +41,7 @@ export const defaultAppConfig: AppConfig = {
     enabled: true,
     host: "0.0.0.0",
     port: 5311,
-    historySeconds: 30
+    historySeconds: 60
   },
   historyWindow: {
     enabled: false,
