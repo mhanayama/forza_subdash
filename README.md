@@ -54,6 +54,24 @@ Forza の `Settings` から `HUD and Gameplay` または `Gameplay & HUD` の UD
   "debugTelemetryLogging": false,
   "debugTelemetrySampleEvery": 15,
   "tireTempSmoothingFactor": 0.25,
+  "voiceAlerts": {
+    "shift": {
+      "enabled": true,
+      "volume": 0.85
+    },
+    "reverse": {
+      "enabled": true,
+      "volume": 0.85
+    },
+    "tireHot": {
+      "enabled": true,
+      "volume": 0.85
+    },
+    "tireCold": {
+      "enabled": true,
+      "volume": 0.85
+    }
+  },
   "telemetryRelay": {
     "enabled": true,
     "host": "0.0.0.0",
@@ -75,6 +93,8 @@ Forza の `Settings` から `HUD and Gameplay` または `Gameplay & HUD` の UD
 `frameless`、`fullscreen`、`alwaysOnTop` はこの JSON で切り替えます。終了時に前回の位置とサイズを保存し、次回起動時に復元します。frameless の場合も上端の細いバーを掴んでウィンドウを移動できます。
 
 3840x1100 / 175% スケールの小型ウルトラワイドでは、Windows 上の有効サイズはおおよそ `2194x629` です。既存の `config.json` がある場合は `bounds` をこの値に近づけると、ウルトラワイド用の compact 表示になります。
+
+`voiceAlerts` はメインダッシュボードの警告音声です。`shift` は変速点滅のタイミングで "Shift"、`reverse` はリバースギアに入った瞬間に "Reverse" を2回発話します。`tireHot` はいずれかのタイヤが `109C` 以上になった時に "Tire hot" を発話し、`107C` 未満に下がるまで再発話しません。`tireCold` はいずれかのタイヤが `60C` 未満になった時に "Tire cold" を発話し、`62C` 以上に戻るまで再発話しません。`volume` は `0` から `1` で指定します。
 
 ## raw packet dump
 

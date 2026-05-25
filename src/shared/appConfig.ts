@@ -5,6 +5,11 @@ export interface WindowBounds {
   height: number;
 }
 
+export interface VoiceAlertConfig {
+  enabled: boolean;
+  volume: number;
+}
+
 export interface AppConfig {
   udpPort: number;
   parserName: "forza-horizon-5";
@@ -12,6 +17,12 @@ export interface AppConfig {
   debugTelemetryLogging: boolean;
   debugTelemetrySampleEvery: number;
   tireTempSmoothingFactor: number;
+  voiceAlerts: {
+    shift: VoiceAlertConfig;
+    reverse: VoiceAlertConfig;
+    tireHot: VoiceAlertConfig;
+    tireCold: VoiceAlertConfig;
+  };
   telemetryRelay: {
     enabled: boolean;
     host: string;
@@ -37,6 +48,24 @@ export const defaultAppConfig: AppConfig = {
   debugTelemetryLogging: false,
   debugTelemetrySampleEvery: 15,
   tireTempSmoothingFactor: 0.25,
+  voiceAlerts: {
+    shift: {
+      enabled: true,
+      volume: 0.85
+    },
+    reverse: {
+      enabled: true,
+      volume: 0.85
+    },
+    tireHot: {
+      enabled: true,
+      volume: 0.85
+    },
+    tireCold: {
+      enabled: true,
+      volume: 0.85
+    }
+  },
   telemetryRelay: {
     enabled: true,
     host: "0.0.0.0",

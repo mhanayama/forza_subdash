@@ -5,6 +5,24 @@
   "debugTelemetryLogging": false,
   "debugTelemetrySampleEvery": 15,
   "tireTempSmoothingFactor": 0.25,
+  "voiceAlerts": {
+    "shift": {
+      "enabled": true,
+      "volume": 0.85
+    },
+    "reverse": {
+      "enabled": true,
+      "volume": 0.85
+    },
+    "tireHot": {
+      "enabled": true,
+      "volume": 0.85
+    },
+    "tireCold": {
+      "enabled": true,
+      "volume": 0.85
+    }
+  },
   "telemetryRelay": {
     "enabled": true,
     "host": "0.0.0.0",

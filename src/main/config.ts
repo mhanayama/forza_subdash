@@ -69,6 +69,24 @@ function mergeConfig(partial: Partial<AppConfig>): AppConfig {
       ...defaultAppConfig.telemetryRelay,
       ...partial.telemetryRelay
     },
+    voiceAlerts: {
+      shift: {
+        ...defaultAppConfig.voiceAlerts.shift,
+        ...partial.voiceAlerts?.shift
+      },
+      reverse: {
+        ...defaultAppConfig.voiceAlerts.reverse,
+        ...partial.voiceAlerts?.reverse
+      },
+      tireHot: {
+        ...defaultAppConfig.voiceAlerts.tireHot,
+        ...partial.voiceAlerts?.tireHot
+      },
+      tireCold: {
+        ...defaultAppConfig.voiceAlerts.tireCold,
+        ...partial.voiceAlerts?.tireCold
+      }
+    },
     historyWindow: {
       ...defaultAppConfig.historyWindow,
       ...partial.historyWindow,
