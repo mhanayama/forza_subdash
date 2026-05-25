@@ -1,11 +1,12 @@
 import type { TelemetryFrame } from "../../shared/telemetryTypes";
 import type { TelemetryParser } from "./types";
 
-const FH5_PACKET_LENGTH = 323;
+const HORIZON_DASH_PACKET_LENGTH = 323;
 
 const OFFSETS = {
   // Forza Data Out uses little-endian primitives. The first 232 bytes mirror
-  // the documented Sled structure; FH5 commonly emits a compact Horizon packet.
+  // the documented Sled structure; current FH6 captures match the compact
+  // Horizon/FH5-style Dash packet for these shared fields.
   isRaceOn: 0,
   timestampMs: 4,
   engineMaxRpm: 8,
@@ -15,8 +16,8 @@ const OFFSETS = {
   accelerationY: 24,
   accelerationZ: 28,
 
-  // FH5 adds car category/unknown bytes before the dash values. In the 323
-  // byte packet, position starts at 244 and speed follows at 256.
+  // Horizon adds car category/unknown bytes before the dash values. In the 323
+  // byte Dash packet, position starts at 244 and speed follows at 256.
   speedMetersPerSecond: 256,
   powerWatts: 260,
   torqueNm: 264,
@@ -83,7 +84,7 @@ function normalizeTireTempC(value?: number): number | undefined {
     return undefined;
   }
 
-  // FH5 reports tire temperature in Fahrenheit and sends 0 while in menus.
+  // Horizon reports tire temperature in Fahrenheit and sends 0 while in menus.
   return (value - 32) * (5 / 9);
 }
 
@@ -96,12 +97,13 @@ function safePositive(value?: number): number | undefined {
 }
 
 export class ForzaHorizonParser implements TelemetryParser {
-  readonly name = "forza-horizon-5";
+  readonly name = "forza-horizon-6";
 
   canParse(buffer: Buffer): boolean {
-    // Known FH5 community captures are 323 bytes. Longer packets are accepted
-    // so Motorsport/FH6 experiments can still surface shared early fields.
-    return buffer.length >= FH5_PACKET_LENGTH;
+    // Current FH6 captures and known FH5 community captures use 323 byte Dash
+    // packets for these offsets. Longer packets are accepted so future Horizon
+    // revisions can still surface shared early fields.
+    return buffer.length >= HORIZON_DASH_PACKET_LENGTH;
   }
 
   parse(buffer: Buffer, receivedAt = Date.now()): TelemetryFrame {

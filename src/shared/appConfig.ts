@@ -12,7 +12,7 @@ export interface VoiceAlertConfig {
 
 export interface AppConfig {
   udpPort: number;
-  parserName: "forza-horizon-5";
+  parserName: "forza-horizon-6" | "forza-horizon-5";
   rawPacketLogging: boolean;
   debugTelemetryLogging: boolean;
   debugTelemetrySampleEvery: number;
@@ -43,7 +43,7 @@ export interface AppConfig {
 
 export const defaultAppConfig: AppConfig = {
   udpPort: 5300,
-  parserName: "forza-horizon-5",
+  parserName: "forza-horizon-6",
   rawPacketLogging: false,
   debugTelemetryLogging: false,
   debugTelemetrySampleEvery: 15,

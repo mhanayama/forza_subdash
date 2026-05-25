@@ -59,7 +59,7 @@ describe("ForzaHorizonParser", () => {
     expect(parser.parse(packet).rawPacketLength).toBe(64);
   });
 
-  it("parses and normalizes FH5-length packets", () => {
+  it("parses and normalizes Horizon Dash length packets", () => {
     const parser = new ForzaHorizonParser();
     const frame = parser.parse(buildPacket(), 1234);
 

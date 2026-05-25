@@ -13,7 +13,7 @@ import { defaultAppConfig } from "../shared/appConfig";
 
 const emptyDebug: TelemetryDebugState = {
   packetCount: 0,
-  parserName: "forza-horizon-5",
+  parserName: "forza-horizon-6",
   parseErrorCount: 0,
   unknownPacketCount: 0,
   udpPort: 5300,

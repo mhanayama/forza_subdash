@@ -1,8 +1,12 @@
 # Forza SubDash
 
-Forza Horizon 5 互換の UDP Data Out を受信して、Windows 11 のサブディスプレイに速度、ギア、RPM、ペダル入力、タイヤ温度を表示する Electron + TypeScript + React アプリです。
+Forza Horizon 6 の UDP Data Out を受信して、Windows 11 のサブディスプレイに速度、ギア、RPM、ペダル入力、タイヤ温度を表示する Electron + TypeScript + React アプリです。
 
-FH6 は packet format が変わる可能性があるため、最初から固定せず `TelemetryParser` を差し替えられる構成にしています。未知の packet length はアプリを落とさず `packet-dumps/unknown` に保存します。
+現在の parser は FH6 の実走行キャプチャで確認しつつ、既知の FH5 互換 Horizon Dash packet layout をベースにしています。今後の packet format 差分に備え、`TelemetryParser` を差し替えられる構成にしています。未知の packet length はアプリを落とさず `packet-dumps/unknown` に保存します。
+
+## Demo
+
+[![Forza SubDash demo](https://img.youtube.com/vi/QGpRsuQrqcg/maxresdefault.jpg)](https://youtu.be/QGpRsuQrqcg)
 
 ## 開発起動
 
@@ -16,6 +20,8 @@ Windows では以下をダブルクリックして起動できます。
 ```text
 start-forza-subdash.bat
 ```
+
+`npm` が見つからない場合、起動スクリプトは `winget` で Node.js LTS をインストールします。`node_modules` が無い場合は `npm install` も自動実行します。
 
 PowerShell から起動する場合:
 
@@ -49,7 +55,7 @@ Forza の `Settings` から `HUD and Gameplay` または `Gameplay & HUD` の UD
 ```json
 {
   "udpPort": 5300,
-  "parserName": "forza-horizon-5",
+  "parserName": "forza-horizon-6",
   "rawPacketLogging": false,
   "debugTelemetryLogging": false,
   "debugTelemetrySampleEvery": 15,
@@ -104,7 +110,7 @@ Forza の `Settings` から `HUD and Gameplay` または `Gameplay & HUD` の UD
 - 未知 length: `packet-dumps/unknown/*.bin`
 - parse error: `packet-dumps/parse-error/*.bin`
 
-保存先は Electron userData 配下です。FH6 の検証時は `rawPacketLogging` を有効化し、packet length と offset を確認してください。設定自体はプロジェクト直下の `config.json` で切り替えます。
+保存先は Electron userData 配下です。FH6 の packet 差分を検証したい時は `rawPacketLogging` を有効化し、packet length と offset を確認してください。設定自体はプロジェクト直下の `config.json` で切り替えます。
 
 ## telemetry debug dump
 
@@ -185,9 +191,9 @@ interface TelemetryParser {
 }
 ```
 
-FH6 用 parser を追加する場合:
+FH6 の packet layout が現在の Horizon Dash 互換 parser から変わった場合:
 
-1. `src/main/telemetryParser/forzaHorizon6Parser.ts` を追加する
+1. `src/main/telemetryParser/forzaHorizon6Parser.ts` を追加、または既存の `forzaHorizonParser.ts` を更新する
 2. packet offset をその parser 内だけに閉じ込める
 3. `src/main/telemetryParser/index.ts` の factory に parser 名を追加する
 4. `config.json` の `parserName` を変更する
@@ -200,6 +206,7 @@ UI は `TelemetryFrame` だけを見るため、packet offset の変更は rende
 - UDP 受信は Node.js `dgram`
 - renderer 更新は Electron IPC
 - byte order は little endian
-- FH5 parser は既知の 323 byte packet を基準に、長い packet でも共有フィールドを読みます
-- tire temperature は FH5 Data Out 側の Fahrenheit 値を Celsius に変換して表示します。raw が未設定の `0` の場合は空表示にします
-- 確定しきれない FH6 差分は raw dump で検証できるよう、unknown packet を保存します
+- FH6 parser は現在確認できている 323 byte の Horizon Dash packet を基準に、長い packet でも共有フィールドを読みます
+- `forza-horizon-5` は互換 alias として残しています
+- tire temperature は Horizon Data Out 側の Fahrenheit 値を Celsius に変換して表示します。raw が未設定の `0` の場合は空表示にします
+- 確定しきれない packet 差分は raw dump で検証できるよう、unknown packet を保存します
