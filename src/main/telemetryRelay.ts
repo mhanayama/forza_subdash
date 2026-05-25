@@ -216,7 +216,8 @@ function createHistoryHtml(historySeconds: number): string {
     <main class="grid" id="grid"></main>
     <script>
       const HISTORY_MS = ${escapedHistorySeconds} * 1000;
-      const MAX_POINTS = 2400;
+      const SAMPLE_INTERVAL_MS = 100;
+      const MAX_POINTS = Math.ceil(HISTORY_MS / SAMPLE_INTERVAL_MS) + 2;
       const NEUTRAL_AFTER_MS = 500;
       const MIN_THROTTLE_FOR_SHIFT = 0.65;
       const POWER_DROP_RATIO = 0.97;
@@ -238,6 +239,8 @@ function createHistoryHtml(historySeconds: number): string {
       };
       let receivedPackets = 0;
       let lastTelemetryAt = 0;
+      let latestTelemetryFrame;
+      let shiftMarkerUntil = 0;
       const statusEl = document.getElementById("status");
       const grid = document.getElementById("grid");
       const headerEl = document.querySelector("header");
@@ -316,7 +319,26 @@ function createHistoryHtml(historySeconds: number): string {
           synthetic: false
         };
         normalizedFrame.shouldShift = calculateShiftAdvisor(normalizedFrame, receivedAt);
-        pushFrame(normalizedFrame);
+        if (normalizedFrame.shouldShift) {
+          shiftMarkerUntil = receivedAt + 250;
+        }
+        latestTelemetryFrame = normalizedFrame;
+      }
+
+      function sampleHistoryFrame(timestamp) {
+        if (!lastTelemetryAt || !latestTelemetryFrame) {
+          return undefined;
+        }
+
+        if (timestamp - lastTelemetryAt > NEUTRAL_AFTER_MS) {
+          return buildNeutralFrame(timestamp);
+        }
+
+        return {
+          ...latestTelemetryFrame,
+          timestamp,
+          shouldShift: latestTelemetryFrame.shouldShift || timestamp <= shiftMarkerUntil
+        };
       }
 
       function buildNeutralFrame(timestamp) {
@@ -707,14 +729,15 @@ function createHistoryHtml(historySeconds: number): string {
 
       setInterval(() => {
         const now = Date.now();
-        if (!lastTelemetryAt || now - lastTelemetryAt > NEUTRAL_AFTER_MS) {
-          pushFrame(buildNeutralFrame(now));
+        const frame = sampleHistoryFrame(now);
+        if (frame) {
+          pushFrame(frame);
         }
         if (lastTelemetryAt) {
           statusEl.textContent = "live   packets " + receivedPackets + "   age " + ((now - lastTelemetryAt) / 1000).toFixed(1) + "s";
         }
         for (const panel of panels) drawPanel(panel);
-      }, 100);
+      }, SAMPLE_INTERVAL_MS);
 
       window.addEventListener("resize", () => {
         layoutPanels();
